@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Categoría: {{ category.name }}</h2>
+
+{% if books %}
+    <ul>
+        {% for book in books %}
+            <li>
+                <strong>{{ book.title }}</strong><br>
+                Autor: {{ book.author }}<br>
+                {% if book.source_url %}
+                    <a href="{{ book.source_url }}" target="_blank">Ver recurso</a><br>
+                {% endif %}
+                <em>{{ book.summary }}</em>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay libros en esta categoría.</p>
+{% endif %}
+{% endblock %}

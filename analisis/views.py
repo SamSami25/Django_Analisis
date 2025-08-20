@@ -5,7 +5,9 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse, HttpResponseBadRequest
 from django.conf import settings
 from django.utils import timezone
+
 import requests
+
 from PyPDF2 import PdfReader
 
 from .models import Category, Book, ReadingProgress, Quiz, Attempt, AttemptAnswer, SectionTask
@@ -64,6 +66,14 @@ def section_categories(request, section):
     cats = Category.objects.filter(section=section)
     return render(request, 'analisis/category_list.html', {'section': section, 'categories': cats})
 
+def categoria(request, category_id):
+    category = get_object_or_404(Category, id=category_id)
+    books = Book.objects.filter(category=category)
+    return render(request, 'analisis/categoria.html', {
+        'category': category,
+        'books': books
+    })
+
 @login_required
 def category_books(request, category_id):
     category = get_object_or_404(Category, id=category_id)
@@ -71,7 +81,7 @@ def category_books(request, category_id):
     # Arreglo: anota el % en cada objeto libro para el template
     for b in books:
         rp = ReadingProgress.objects.filter(user=request.user, book=b).first()
-        b._percent = rp.percent if rp else 0
+        b.percent = rp.percent if rp else 0
     return render(request, 'analisis/book_list.html', {'category': category, 'books': books})
 
 def ensure_book_file(book: Book):
