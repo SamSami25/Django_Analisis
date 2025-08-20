@@ -1,0 +1,5 @@
+body { background: #f7f7fb; }
+.navbar-brand { color: #6a5acd; }
+.card { border-radius: 14px; }
+.btn-primary { background: #8a7ae6; border-color: #8a7ae6; }
+.progress-bar { background: linear-gradient(90deg, #f78fb3, #9b59b6, #74b9ff); }
