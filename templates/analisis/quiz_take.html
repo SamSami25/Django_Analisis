@@ -1,0 +1,14 @@
+{% extends "analisis/base.html" %}
+{% block title %}Responder - {{ book.title }}{% endblock %}
+{% block content %}
+<h4>{{ quiz.title }}</h4>
+<form method="post">{% csrf_token %}
+  {% for field in form %}
+  <div class="mb-3">
+    <label class="form-label fw-semibold">{{ field.label }}</label>
+    {{ field }}
+  </div>
+  {% endfor %}
+  <button class="btn btn-success">Enviar respuestas</button>
+</form>
+{% endblock %}

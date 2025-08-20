@@ -1,0 +1,11 @@
+{% extends "analisis/base.html" %}
+{% block title %}Evaluación - {{ book.title }}{% endblock %}
+{% block content %}
+<h4>Evaluación: {{ book.title }}</h4>
+{% if quiz %}
+  <p>La evaluación tiene 10 preguntas. Aprobación: 7/10.</p>
+  <a class="btn btn-primary" href="{% url 'quiz_take' book.id %}"><i class="bi bi-play-fill"></i> Comenzar</a>
+{% else %}
+  <div class="alert alert-info">Aún no hay evaluación para este libro.</div>
+{% endif %}
+{% endblock %}
