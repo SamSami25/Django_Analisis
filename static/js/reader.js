@@ -6,13 +6,11 @@ function sendProgress(form, action) {
     .then(data => {
       const iframe = document.getElementById('pdf-frame');
       if (iframe && data.current_page) {
-        const src = new URL(iframe.src);
-        // reemplazar #page=#
-        const hash = src.hash || '#';
+        const u = new URL(iframe.src);
         const newHash = '#page=' + data.current_page;
-        iframe.src = src.origin + src.pathname + src.search + newHash;
+        iframe.src = u.origin + u.pathname + u.search + newHash;
       }
-      location.reload(); // simple: refresca para ver % actualizado
+      location.reload();
     });
   return false;
 }

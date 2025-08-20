@@ -1,5 +1,4 @@
 from django import forms
-from .models import Question, Choice
 
 class QuizForm(forms.Form):
     def __init__(self, *args, **kwargs):

@@ -13,23 +13,17 @@
         {% if b.author %}<small class="text-muted">Autor: {{ b.author }}</small>{% endif %}
         <div class="mt-2">
           <div class="progress" style="height: 8px;">
-            <div class="progress-bar" style="width: {{ prog_map.b.id }}%;"></div>
+            <div class="progress-bar" style="width: {{ b._percent }}%;"></div>
           </div>
-          <small class="text-muted">{{ prog_map.b.id }}% leído</small>
+          <small class="text-muted">{{ b._percent }}% leído</small>
         </div>
         <div class="mt-3 d-flex gap-2">
-          <a href="{% url 'reader' b.id %}" class="btn btn-sm btn-primary">
-            <i class="bi bi-journal-text"></i> Leer
-          </a>
+          <a href="{% url 'reader' b.id %}" class="btn btn-sm btn-primary"><i class="bi bi-journal-text"></i> Leer</a>
           {% if b.quiz %}
-          <a href="{% url 'quiz_start' b.id %}" class="btn btn-sm btn-outline-secondary">
-            <i class="bi bi-ui-checks"></i> Evaluación
-          </a>
+          <a href="{% url 'quiz_start' b.id %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-ui-checks"></i> Evaluación</a>
           {% endif %}
           {% if b.source_url %}
-          <a href="{{ b.source_url }}" target="_blank" class="btn btn-sm btn-outline-info">
-            <i class="bi bi-box-arrow-up-right"></i> Fuente
-          </a>
+          <a href="{{ b.source_url }}" target="_blank" class="btn btn-sm btn-outline-info"><i class="bi bi-box-arrow-up-right"></i> Fuente</a>
           {% endif %}
         </div>
       </div>

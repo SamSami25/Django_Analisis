@@ -1,16 +1,14 @@
 {% extends "analisis/base.html" %}
-{% block title %}Resultado{% endblock %}
+{% block title %}Responder - {{ book.title }}{% endblock %}
 {% block content %}
-<div class="card shadow-sm">
-  <div class="card-body">
-    <h4 class="mb-2">Resultado</h4>
-    <p>Obtuviste <strong>{{ attempt.score }}/10</strong>.</p>
-    {% if attempt.score >= 7 %}
-      <div class="alert alert-success">¡Aprobado! Se marcó el libro como completado.</div>
-    {% else %}
-      <div class="alert alert-warning">Aún no aprobado. Puedes revisar y volver a intentar.</div>
-    {% endif %}
-    <a class="btn btn-outline-primary" href="/">Volver al inicio</a>
+<h4>{{ quiz.title }}</h4>
+<form method="post">{% csrf_token %}
+  {% for field in form %}
+  <div class="mb-3">
+    <label class="form-label fw-semibold">{{ field.label }}</label>
+    {{ field }}
   </div>
-</div>
+  {% endfor %}
+  <button class="btn btn-success">Enviar respuestas</button>
+</form>
 {% endblock %}

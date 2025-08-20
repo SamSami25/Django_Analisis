@@ -25,10 +25,10 @@ class Book(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='books')
     title = models.CharField(max_length=200)
     author = models.CharField(max_length=150, blank=True)
-    source_url = models.URLField(blank=True)   # URL remota (PDF o recurso)
-    file = models.FileField(upload_to='books/', blank=True)  # PDF cacheado localmente
+    source_url = models.URLField(blank=True)
+    file = models.FileField(upload_to='books/', blank=True)
     pages = models.PositiveIntegerField(null=True, blank=True)
-    summary = models.TextField(blank=True)     # “si no se puede leer” mostrar aquí
+    summary = models.TextField(blank=True)
 
     def __str__(self):
         return self.title
@@ -61,17 +61,13 @@ class Quiz(models.Model):
 class Question(models.Model):
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='questions')
     text = models.TextField()
-
-    def __str__(self):
-        return self.text[:60]
+    def __str__(self): return self.text[:60]
 
 class Choice(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name='choices')
     text = models.CharField(max_length=255)
     is_correct = models.BooleanField(default=False)
-
-    def __str__(self):
-        return f'{"✔" if self.is_correct else "✗"} {self.text[:50]}'
+    def __str__(self): return f'{"✔" if self.is_correct else "✗"} {self.text[:50]}'
 
 class Attempt(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='quiz_attempts')
@@ -90,6 +86,4 @@ class SectionTask(models.Model):
     title = models.CharField(max_length=150)
     description = models.TextField(blank=True)
     done = models.BooleanField(default=False)
-
-    def __str__(self):
-        return f'{self.section} · {self.title}'
+    def __str__(self): return f'{self.section} · {self.title}'
